@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152614-33AA-YangXiaoZhuQubitHellinger",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\iota\\) be a finite index type and let \\(t\\ge 4\\). Let \\(w:\\iota\\to\\mathbb R\\) and \\(\\psi:\\iota\\to(\\mathrm{Fin}\\,2\\to\\mathbb C)\\) form a positively weighted exact complex projective qubit \\(t\\)-design: every weight is positive, the weights sum to one, every ket is unit, and the entrywise tensor moments agree with the symmetric-projector moments through order \\(t\\). For unit qubit kets \\(x,y\\), write \\(\\rho_z=|z\\rangle\\langle z|\\), \\(\\epsilon=1-\\operatorname{Re}\\operatorname{tr}(\\rho_x\\rho_y)\\), and\n\\[\nH^2=\\sum_{i\\in\\iota}\\left(\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_x\\,2w_i\\rho_{\\psi_i})}-\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_y\\,2w_i\\rho_{\\psi_i})}\\right)^2.\n\\]\nThen\n\\[\n\\frac{163}{480}\\epsilon\\le H^2\\quad\\text{and}\\quad\n\\frac{\\epsilon(176-13\\epsilon)}{480}\\le H^2.\n\\]\nMoreover, for every \\(k\\ge3\\) with \\(2k-1\\le t\\), the same design and states satisfy\n\\[\n\\left(\\frac13+\\frac1{160}\\right)\\epsilon\\le H^2,\n\\]\nand both Born-probability sums are one.",
+          "title": "Nonoptimality of the higher-order qubit Hellinger coefficient (Yang–Xiao–Zhu, after Eq. (65))",
+          "value": "The result resolves the qubit part of the paper’s higher-order Hellinger optimality question by improving the coefficient from 1/3 to 163/480 and giving the polynomial bound ε(176−13ε)/480."
+        },
+        "zh": {
+          "statement": "设 \\(\\iota\\) 是有限指标类型，且 \\(t\\ge4\\)。令 \\(w:\\iota\\to\\mathbb R\\) 与 \\(\\psi:\\iota\\to(\\mathrm{Fin}\\,2\\to\\mathbb C)\\) 构成正权精确复射影量子比特 \\(t\\)-设计，即每个权重为正、权重和为一、每个量子比特 ket 为单位向量，并且直到阶数 \\(t\\) 的逐项张量矩等于对称投影矩。对任意单位量子比特 ket \\(x,y\\)，记 \\(\\rho_z=|z\\rangle\\langle z|\\)、\\(\\epsilon=1-\\operatorname{Re}\\operatorname{tr}(\\rho_x\\rho_y)\\)，并令\n\\[\nH^2=\\sum_{i\\in\\iota}\\left(\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_x\\,2w_i\\rho_{\\psi_i})}-\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_y\\,2w_i\\rho_{\\psi_i})}\\right)^2。\n\\]\n则\n\\[\n\\frac{163}{480}\\epsilon\\le H^2，\\qquad\n\\frac{\\epsilon(176-13\\epsilon)}{480}\\le H^2。\n\\]\n此外，对每个满足 \\(k\\ge3\\) 且 \\(2k-1\\le t\\) 的 \\(k\\)，同一设计和态还满足\n\\[\n\\left(\\frac13+\\frac1{160}\\right)\\epsilon\\le H^2，\n\\]\n且两组 Born 概率之和都等于一。",
+          "title": "高阶量子比特 Hellinger 系数的非最优性（Yang–Xiao–Zhu，公式 (65) 后）",
+          "value": "该结果解决论文高阶 Hellinger 最优性问题的量子比特部分，将系数从 1/3 提高到 163/480，并给出多项式下界 ε(176−13ε)/480。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhiyao Yang",
+          "Bowen Xiao",
+          "Huangjun Zhu"
+        ],
+        "locator": "arXiv:2611.17288v1, §V.A, Proposition 13 and Eq. (65), printed pp. 12–13; the sentence immediately after Eq. (65) asks whether the bound is optimal for k>2.",
+        "path": "README.md",
+        "prior_credit": "Yang, Xiao, and Zhu prove the general odd-order lower bound in Proposition 13 and explicitly leave its optimality for k>2 open. The fixed TrureTuring declaration proves a strictly stronger qubit bound for every exact qubit t-design with t≥4, and its higher_order_guarantee covers the full qubit range 3≤k and 2k−1≤t. The exact optimal coefficient and higher-dimensional sharpness remain outside this formalized result.",
+        "revision": "aa5cf937cbbed18f5e8635d20f479cd2d87d23ae",
+        "sha256": "b97988ef0d721424ee94e8d0f61cec22c45c33cfc1f05a75bab887237027abb1"
+      },
+      "state": "preparing",
+      "target_digest": "6fe5a04f2728c4e7e939213958f673f81289abcb6ccef7b7b874e334e13dbeec"
+    }
+  }
 }
