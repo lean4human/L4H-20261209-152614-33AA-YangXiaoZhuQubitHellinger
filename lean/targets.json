@@ -11,31 +11,33 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let \\(\\iota\\) be a finite index type and let \\(t\\ge 4\\). Let \\(w:\\iota\\to\\mathbb R\\) and \\(\\psi:\\iota\\to(\\mathrm{Fin}\\,2\\to\\mathbb C)\\) form a positively weighted exact complex projective qubit \\(t\\)-design: every weight is positive, the weights sum to one, every ket is unit, and the weighted tensor moments through order \\(t\\) equal the corresponding symmetric-subspace projector divided by the moment order plus one. For unit qubit kets \\(x,y\\), write \\(\\rho_z=|z\\rangle\\langle z|\\), \\(\\epsilon=1-\\operatorname{Re}\\operatorname{tr}(\\rho_x\\rho_y)\\), and\n\\[\nH^2=\\sum_{i\\in\\iota}\\left(\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_x\\,2w_i\\rho_{\\psi_i})}-\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_y\\,2w_i\\rho_{\\psi_i})}\\right)^2.\n\\]\nThen\n\\[\n\\frac{163}{480}\\epsilon\\le H^2\\quad\\text{and}\\quad\n\\frac{\\epsilon(176-13\\epsilon)}{480}\\le H^2.\n\\]\nMoreover, for every \\(k\\ge3\\) with \\(2k-1\\le t\\), the same design and states satisfy\n\\[\n\\left(\\frac13+\\frac1{160}\\right)\\epsilon\\le H^2,\n\\]\nand both Born-probability sums are one.",
-          "title": "Improved Hellinger lower bounds for exact qubit designs",
+          "statement": "For which pairs of integers \\(d\\ge2\\) and \\(k\\ge3\\) is the coefficient \\(b_{d,k}\\) from Proposition 13 optimal? Here\n\\[\nb_{d,k}=\\frac13\\left(1-\\frac{(d-2)_{k-1}}{\\binom{k+2}{3}(d+1)_{k-1}}\\right),\\qquad\n(a)_j=\\prod_{\\ell=0}^{j-1}(a+\\ell),\\quad (a)_0=1.\n\\]\nLet\n\\[\nB_{d,k}=\\inf_{\\substack{t\\ge 2k-1,\\ E\\in\\mathcal E_t(d)\\\\ \\rho,\\sigma\\in\\mathcal P(\\mathbb C^d),\\ \\rho\\ne\\sigma}}\n\\frac{H^2(p_\\rho,p_\\sigma)}{\\epsilon(\\rho,\\sigma)}.\n\\]\nwhere \\(\\mathcal E_t(d)\\) is the class of finite positively weighted exact complex projective \\(t\\)-designs and \\(\\mathcal P(\\mathbb C^d)\\) is the set of pure-state density matrices. Proposition 13 proves \\(B_{d,k}\\ge b_{d,k}\\). Determine when \\(B_{d,k}=b_{d,k}\\) and when \\(B_{d,k}>b_{d,k}\\). In the equality case, sharpness means that for every \\(\\delta>0\\) an eligible design and distinct pure-state pair give a ratio below \\(b_{d,k}+\\delta\\). In the strict case, a single positive improvement for the fixed pair of parameters must hold for every eligible design and state pair.",
+          "title": "Are the higher odd-order Hellinger bounds for projective designs sharp?",
           "value": "Fourth-order exactness yields a uniform qubit coefficient larger than one third by one one-hundred-sixtieth. The polynomial bound is stronger than this linear bound at strictly intermediate infidelities. The result covers the higher-order qubit range of proposition thirteen."
         },
         "zh": {
-          "statement": "设 \\(\\iota\\) 是有限指标类型，且 \\(t\\ge4\\)。令 \\(w:\\iota\\to\\mathbb R\\) 与 \\(\\psi:\\iota\\to(\\mathrm{Fin}\\,2\\to\\mathbb C)\\) 构成正权精确复射影量子比特 \\(t\\)-设计，即每个权重为正、权重和为一、每个量子比特 ket 为单位向量，并且从一阶到 \\(t\\) 阶的加权张量矩各等于相应的对称子空间投影除以矩阶数加一。对任意单位量子比特 ket \\(x,y\\)，记 \\(\\rho_z=|z\\rangle\\langle z|\\)、\\(\\epsilon=1-\\operatorname{Re}\\operatorname{tr}(\\rho_x\\rho_y)\\)，并令\n\\[\nH^2=\\sum_{i\\in\\iota}\\left(\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_x\\,2w_i\\rho_{\\psi_i})}-\\sqrt{\\operatorname{Re}\\operatorname{tr}(\\rho_y\\,2w_i\\rho_{\\psi_i})}\\right)^2\n\\]。\n则下列两个不等式均成立\n\\[\n\\frac{163}{480}\\epsilon\\le H^2\\qquad\n\\frac{\\epsilon(176-13\\epsilon)}{480}\\le H^2\n\\]。\n此外，对每个满足 \\(k\\ge3\\) 且 \\(2k-1\\le t\\) 的 \\(k\\)，同一设计和态还满足\n\\[\n\\left(\\frac13+\\frac1{160}\\right)\\epsilon\\le H^2\n\\]，\n且两组 Born 概率之和都等于一。",
-          "title": "精确量子比特设计的改进 Hellinger 下界",
+          "statement": "对哪些整数对 \\(d\\ge2\\)、\\(k\\ge3\\)，命题 13 的系数 \\(b_{d,k}\\) 最优？其中\n\\[\nb_{d,k}=\\frac13\\left(1-\\frac{(d-2)_{k-1}}{\\binom{k+2}{3}(d+1)_{k-1}}\\right),\\qquad\n(a)_j=\\prod_{\\ell=0}^{j-1}(a+\\ell),\\quad (a)_0=1.\n\\]\n记\n\\[\nB_{d,k}=\\inf_{\\substack{t\\ge 2k-1,\\ E\\in\\mathcal E_t(d)\\\\ \\rho,\\sigma\\in\\mathcal P(\\mathbb C^d),\\ \\rho\\ne\\sigma}}\n\\frac{H^2(p_\\rho,p_\\sigma)}{\\epsilon(\\rho,\\sigma)}.\n\\]\n其中 \\(\\mathcal E_t(d)\\) 是有限正权精确复射影 \\(t\\)-设计的集合，\\(\\mathcal P(\\mathbb C^d)\\) 是纯态密度矩阵的集合。命题 13 已证明 \\(B_{d,k}\\ge b_{d,k}\\)。判定何时 \\(B_{d,k}=b_{d,k}\\)，何时 \\(B_{d,k}>b_{d,k}\\)。相等情形的尖锐性要求对每个 \\(\\delta>0\\)，存在合格设计和一对不同纯态，使比值小于 \\(b_{d,k}+\\delta\\)。严格不等情形要求存在一个对固定参数为正的改进量，对每个合格设计与态对同时成立。",
+          "title": "高于三阶的奇数阶射影设计 Hellinger 下界何时最优？",
           "value": "四阶精确性使量子比特情形的统一系数比三分之一高出一百六十分之一。不保真度严格介于零与一之间时，多项式下界强于该线性下界。结果覆盖命题十三的高阶量子比特情形。"
         }
       },
       "source": {
         "authors": [
-          "Trureturing contributors"
+          "Zhiyao Yang",
+          "Bowen Xiao",
+          "Huangjun Zhu"
         ],
-        "locator": "Theorems one point three and one point five in the fixed Blueprint chapter Hellinger separation for exact qubit designs, with their accompanying Lean proofs.",
+        "locator": "Section V.A, printed p. 12, sentence after Eq. (65); Section VI, printed p. 15",
         "path": "README.md",
-        "prior_credit": "Zhiyao Yang, Bowen Xiao and Huangjun Zhu proved the odd-order baseline in proposition thirteen and asked about its optimality in the stated dimension range. Trureturing contributors proved the improved linear and polynomial qubit bounds from fourth-order exactness, including the higher-order qubit clause and both Born normalizations.",
-        "revision": "842cba02ea0f8595b671c4d8a1a0e672ff3f5e7e",
-        "sha256": "ace36eea2754bd20cf535a1d12585e0d3495fe380ba22d16f3fb8ad58c80e64e"
+        "prior_credit": "The authors give the universal lower bound. Trureturing contributors verify a fourth-order qubit refinement on a proper part of the source domain.",
+        "revision": "6bc5e21f5f805c92c34f86bc033943ee77aa3da3",
+        "sha256": "f106b22fe4bd102f107160cbcdd613914324a197c902b951d5f6422b82b0e47e"
       },
       "state": "preparing",
-      "target_digest": "6fe5a04f2728c4e7e939213958f673f81289abcb6ccef7b7b874e334e13dbeec"
+      "target_digest": "48a502dcc88b8647a6a8baaf6cf49cb2018c48e89ed94f84315e2e3c115f787a"
     }
   }
 }
