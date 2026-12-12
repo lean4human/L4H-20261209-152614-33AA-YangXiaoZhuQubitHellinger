@@ -6,73 +6,83 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Title
 
-    Improved Hellinger lower bounds for exact qubit designs
+    Are the higher odd-order Hellinger bounds for projective designs sharp?
 
 ## Original statement
 
-    Let \(\iota\) be a finite index type and let \(t\ge 4\). Let \(w:\iota\to\mathbb R\) and \(\psi:\iota\to(\mathrm{Fin}\,2\to\mathbb C)\) form a positively weighted exact complex projective qubit \(t\)-design: every weight is positive, the weights sum to one, every ket is unit, and the weighted tensor moments through order \(t\) equal the corresponding symmetric-subspace projector divided by the moment order plus one. For unit qubit kets \(x,y\), write \(\rho_z=|z\rangle\langle z|\), \(\epsilon=1-\operatorname{Re}\operatorname{tr}(\rho_x\rho_y)\), and
+    For which pairs of integers \(d\ge2\) and \(k\ge3\) is the coefficient \(b_{d,k}\) from Proposition 13 optimal? Here
     \[
-    H^2=\sum_{i\in\iota}\left(\sqrt{\operatorname{Re}\operatorname{tr}(\rho_x\,2w_i\rho_{\psi_i})}-\sqrt{\operatorname{Re}\operatorname{tr}(\rho_y\,2w_i\rho_{\psi_i})}\right)^2.
+    b_{d,k}=\frac13\left(1-\frac{(d-2)_{k-1}}{\binom{k+2}{3}(d+1)_{k-1}}\right),\qquad
+    (a)_j=\prod_{\ell=0}^{j-1}(a+\ell),\quad (a)_0=1.
     \]
-    Then
+    Let
     \[
-    \frac{163}{480}\epsilon\le H^2\quad\text{and}\quad
-    \frac{\epsilon(176-13\epsilon)}{480}\le H^2.
+    B_{d,k}=\inf_{\substack{t\ge 2k-1,\ E\in\mathcal E_t(d)\\ \rho,\sigma\in\mathcal P(\mathbb C^d),\ \rho\ne\sigma}}
+    \frac{H^2(p_\rho,p_\sigma)}{\epsilon(\rho,\sigma)}.
     \]
-    Moreover, for every \(k\ge3\) with \(2k-1\le t\), the same design and states satisfy
-    \[
-    \left(\frac13+\frac1{160}\right)\epsilon\le H^2,
-    \]
-    and both Born-probability sums are one.
+    where \(\mathcal E_t(d)\) is the class of finite positively weighted exact complex projective \(t\)-designs and \(\mathcal P(\mathbb C^d)\) is the set of pure-state density matrices. Proposition 13 proves \(B_{d,k}\ge b_{d,k}\). Determine when \(B_{d,k}=b_{d,k}\) and when \(B_{d,k}>b_{d,k}\). In the equality case, sharpness means that for every \(\delta>0\) an eligible design and distinct pure-state pair give a ratio below \(b_{d,k}+\delta\). In the strict case, a single positive improvement for the fixed pair of parameters must hold for every eligible design and state pair.
 
 ## Source or original work
 
-    Trureturing contributors, Hellinger separation for exact qubit designs. Theorems one point three and one point five in the fixed Blueprint and their accompanying Lean proofs establish the qubit bounds and both Born normalizations. Zhiyao Yang, Bowen Xiao and Huangjun Zhu give the design and distance conventions and the odd-order baseline in Sharp Uniform Fisher Information Bounds from Projective Designs. The first preprint version, dated November twelfth, twenty twenty-six, asks about the general bound after equation sixty-five.
+    Zhiyao Yang, Bowen Xiao and Huangjun Zhu, Sharp Uniform Fisher Information Bounds from Projective Designs, arXiv:2611.17288v1, 12 November 2026. Section V.A, printed page 12, immediately after equation (65). Section VI, printed page 15, asks again whether the odd-order Hellinger bounds can be improved beyond third order.
 
 ## Definitions and assumptions
 
-    The design is finite and positively weighted. Its weights sum to one, its qubit kets are unit, and its weighted tensor moment at each order from one through \(t\) equals the corresponding symmetric-subspace projector divided by the moment order plus one. The state vectors \(x,y\) are arbitrary unit vectors in \(\mathbb C^2\). The Hellinger quantity is the unhalved squared Hellinger distance used in Eq. (50), and the Born law uses the single-copy effects \(2w_i|\psi_i\rangle\langle\psi_i|\). The higher-order clause assumes \(3\le k\) and \(2k-1\le t\).
+    Let \(d,k\) be integers with \(d\ge2\) and \(k\ge3\). For every integer \(t\ge 2k-1\), consider all finite weighted complex projective \(t\)-designs \(E=\{(w_i,\phi_i)\}_{i\in I}\) in \(\mathbb C^d\), where \(\phi_i=|\psi_i\rangle\langle\psi_i|\) for unit kets \(\psi_i\), \(w_i>0\), and \(\sum_i w_i=1\). For \(1\le s\le t\), exactness means
+    \[
+    \sum_{i\in I} w_i\phi_i^{\otimes s}=\frac{P_{\mathrm{sym}}^{(s)}}{\binom{d+s-1}{s}},
+    \]
+    where \(P_{\mathrm{sym}}^{(s)}\) is the orthogonal projection onto the symmetric tensors in \((\mathbb C^d)^{\otimes s}\). The associated finite rank-one measurement has effects \(d w_i\phi_i\) and Born probabilities \(p_{\rho,i}=\operatorname{tr}(d w_i\phi_i\rho)\). For pure states \(\rho,\sigma\), use the unhalved squared Hellinger distance and the pure-state infidelity
+    \[
+    H^2(p_\rho,p_\sigma)=\sum_{i\in I}(\sqrt{p_{\rho,i}}-\sqrt{p_{\sigma,i}})^2,\qquad
+    \epsilon(\rho,\sigma)=1-\operatorname{tr}(\rho\sigma).
+    \]
 
 ## Source attribution
 
-Authors: Trureturing contributors
+Authors: Zhiyao Yang, Bowen Xiao, Huangjun Zhu
 
-Location: Theorems one point three and one point five in the fixed Blueprint chapter Hellinger separation for exact qubit designs, with their accompanying Lean proofs.
+Location: Section V.A, printed p. 12, sentence after Eq. (65); Section VI, printed p. 15
 
-Registration kind: `written-result`
+Registration kind: `open-question`
 
-Zhiyao Yang, Bowen Xiao and Huangjun Zhu proved the odd-order baseline in proposition thirteen and asked about its optimality in the stated dimension range. Trureturing contributors proved the improved linear and polynomial qubit bounds from fourth-order exactness, including the higher-order qubit clause and both Born normalizations.
+The authors give the universal lower bound. Trureturing contributors verify a fourth-order qubit refinement on a proper part of the source domain.
 
-Previous manuscript commit: `aa5cf937cbbed18f5e8635d20f479cd2d87d23ae`
+Previous manuscript commit: `842cba02ea0f8595b671c4d8a1a0e672ff3f5e7e`
 
 ## 中文题名
 
-精确量子比特设计的改进 Hellinger 下界
+高于三阶的奇数阶射影设计 Hellinger 下界何时最优？
 
 ## 中文题面
 
-设 \(\iota\) 是有限指标类型，且 \(t\ge4\)。令 \(w:\iota\to\mathbb R\) 与 \(\psi:\iota\to(\mathrm{Fin}\,2\to\mathbb C)\) 构成正权精确复射影量子比特 \(t\)-设计，即每个权重为正、权重和为一、每个量子比特 ket 为单位向量，并且从一阶到 \(t\) 阶的加权张量矩各等于相应的对称子空间投影除以矩阶数加一。对任意单位量子比特 ket \(x,y\)，记 \(\rho_z=|z\rangle\langle z|\)、\(\epsilon=1-\operatorname{Re}\operatorname{tr}(\rho_x\rho_y)\)，并令
+对哪些整数对 \(d\ge2\)、\(k\ge3\)，命题 13 的系数 \(b_{d,k}\) 最优？其中
 \[
-H^2=\sum_{i\in\iota}\left(\sqrt{\operatorname{Re}\operatorname{tr}(\rho_x\,2w_i\rho_{\psi_i})}-\sqrt{\operatorname{Re}\operatorname{tr}(\rho_y\,2w_i\rho_{\psi_i})}\right)^2
-\]。
-则下列两个不等式均成立
+b_{d,k}=\frac13\left(1-\frac{(d-2)_{k-1}}{\binom{k+2}{3}(d+1)_{k-1}}\right),\qquad
+(a)_j=\prod_{\ell=0}^{j-1}(a+\ell),\quad (a)_0=1.
+\]
+记
 \[
-\frac{163}{480}\epsilon\le H^2\qquad
-\frac{\epsilon(176-13\epsilon)}{480}\le H^2
-\]。
-此外，对每个满足 \(k\ge3\) 且 \(2k-1\le t\) 的 \(k\)，同一设计和态还满足
-\[
-\left(\frac13+\frac1{160}\right)\epsilon\le H^2
-\]，
-且两组 Born 概率之和都等于一。
+B_{d,k}=\inf_{\substack{t\ge 2k-1,\ E\in\mathcal E_t(d)\\ \rho,\sigma\in\mathcal P(\mathbb C^d),\ \rho\ne\sigma}}
+\frac{H^2(p_\rho,p_\sigma)}{\epsilon(\rho,\sigma)}.
+\]
+其中 \(\mathcal E_t(d)\) 是有限正权精确复射影 \(t\)-设计的集合，\(\mathcal P(\mathbb C^d)\) 是纯态密度矩阵的集合。命题 13 已证明 \(B_{d,k}\ge b_{d,k}\)。判定何时 \(B_{d,k}=b_{d,k}\)，何时 \(B_{d,k}>b_{d,k}\)。相等情形的尖锐性要求对每个 \(\delta>0\)，存在合格设计和一对不同纯态，使比值小于 \(b_{d,k}+\delta\)。严格不等情形要求存在一个对固定参数为正的改进量，对每个合格设计与态对同时成立。
 
 ## 中文假设
 
-设计是有限的正权设计，权重和为一，每个量子比特 ket 是单位向量，并且从一阶到 \(t\) 阶的加权张量矩各等于相应的对称子空间投影除以矩阶数加一。态向量 \(x,y\) 是 \(\mathbb C^2\) 中任意单位向量。Hellinger 量采用公式 (50) 中未除以二的平方 Hellinger 距离，Born 定律使用单拷贝效应 \(2w_i|\psi_i\rangle\langle\psi_i|\)。高阶子句假设 \(3\le k\) 且 \(2k-1\le t\)。
+设 \(d,k\) 为整数，\(d\ge2\)、\(k\ge3\)。对每个整数 \(t\ge2k-1\)，考虑 \(\mathbb C^d\) 中所有有限正权复射影 \(t\)-设计 \(E=\{(w_i,\phi_i)\}_{i\in I}\)。其中 \(\phi_i=|\psi_i\rangle\langle\psi_i|\)，\(\psi_i\) 为单位 ket，\(w_i>0\)，且 \(\sum_i w_i=1\)。对 \(1\le s\le t\)，精确性要求
+\[
+\sum_{i\in I} w_i\phi_i^{\otimes s}=\frac{P_{\mathrm{sym}}^{(s)}}{\binom{d+s-1}{s}},
+\]
+其中 \(P_{\mathrm{sym}}^{(s)}\) 是 \((\mathbb C^d)^{\otimes s}\) 中对称张量子空间的正交投影。对应的有限秩一测量具有测量效应 \(d w_i\phi_i\)，其 Born 概率为 \(p_{\rho,i}=\operatorname{tr}(d w_i\phi_i\rho)\)。对纯态 \(\rho,\sigma\)，采用未除以二的平方 Hellinger 距离与纯态不保真度
+\[
+H^2(p_\rho,p_\sigma)=\sum_{i\in I}(\sqrt{p_{\rho,i}}-\sqrt{p_{\sigma,i}})^2,\qquad
+\epsilon(\rho,\sigma)=1-\operatorname{tr}(\rho\sigma).
+\]
 
 ## 中文来源说明
 
-Trureturing 贡献者在固定版 Blueprint 的《Hellinger separation for exact qubit designs》中给出定理一点三和一点五及对应的 Lean 证明，确立量子比特下界和两组 Born 概率的归一化。Zhiyao Yang、Bowen Xiao 和 Huangjun Zhu 在《Sharp Uniform Fisher Information Bounds from Projective Designs》中给出设计与距离的定义及奇数阶基准。二零二六年十一月十二日发布的预印本第一版在第六十五式后询问一般下界的最优性。
+Zhiyao Yang、Bowen Xiao 和 Huangjun Zhu，《Sharp Uniform Fisher Information Bounds from Projective Designs》，arXiv:2611.17288v1，2026 年 11 月 12 日。印刷第 12 页第 V.A 节式（65）后提出原问，印刷第 15 页第 VI 节再次询问三阶以上的奇数阶 Hellinger 下界能否改进。
 
 ## Mathematical value
 
