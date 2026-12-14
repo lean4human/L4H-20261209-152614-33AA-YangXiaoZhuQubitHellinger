@@ -24,6 +24,30 @@
           "value": "原问考察命题十三在每个维数和每个高于三阶的奇数设计阶上，是否都给出区分不同纯态的最佳统一保证。"
         }
       },
+      "review": {
+        "boundary_cases": "The strength cutoff is inclusive. The ratio excludes coincident densities and allows zero outcome probabilities. Third order has its own sharp theorem.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition requires the coefficient to be the greatest lower bound for every eligible pair of dimension and order index.",
+          "correspondence": "The ratio set ranges over precisely the design measurements and pure-state pairs used in the paper. Its greatest lower bound expresses sharpness of the uniform coefficient.",
+          "definitions": "The target uses the finite design moments, the associated rank-one measurement, unhalved Hellinger distance, pure-state infidelity and the published coefficient.",
+          "hypotheses": "Dimension is at least two, the order index is at least three, strength is at least the corresponding odd order, and the two pure densities are distinct.",
+          "reviewer": "site-review-9uK87xDXzMo3badJthMv8_gzzz-6EPUPmqMT0ba89h8",
+          "scope": "The original yes-or-no question concerns universal sharpness. The nearby complete stabilizer measurement and even-order Fisher questions have their own paper locations.",
+          "source_statement": "After equation sixty-five the authors leave open optimality at higher odd orders. The outlook asks whether the bounds can be improved beyond third order."
+        },
+        "dependencies": "Paper equations two, fifty, fifty-six and sixty-four fix the source definitions. The later qubit result gives the separately credited disproof direction.",
+        "domains": "Natural numbers represent the allowed integers. Initial segments represent finite labels and unit complex kets represent pure state densities.",
+        "evidence": {
+          "audit_sha256": "6c9da7fdbaf10b4538124396f1f2d921a932e50a7c752f4ee5d4452b0a2a5786",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53acdf955015cd9230d446b73751970dd3c8378991648ff2380788652b88fa5a"
+        },
+        "nonvacuity": "Appendix C records existence of finite positive exact designs at every finite strength. Orthogonal unit states have positive infidelity. Proposition Thirteen bounds the ratio set below.",
+        "preparer": "site-publication-b471d70c686ff7241eb0995c3a280c69d8914934",
+        "reviewer": "site-review-9uK87xDXzMo3badJthMv8_gzzz-6EPUPmqMT0ba89h8",
+        "source_sha256": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38",
+        "target_digest": "48a502dcc88b8647a6a8baaf6cf49cb2018c48e89ed94f84315e2e3c115f787a"
+      },
       "source": {
         "authors": [
           "Zhiyao Yang",
@@ -36,7 +60,7 @@
         "revision": "b471d70c686ff7241eb0995c3a280c69d8914934",
         "sha256": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "48a502dcc88b8647a6a8baaf6cf49cb2018c48e89ed94f84315e2e3c115f787a"
     }
   }
