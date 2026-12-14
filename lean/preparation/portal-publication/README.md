@@ -10,7 +10,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Original statement
 
-    For which pairs of integers \(d\ge2\) and \(k\ge3\) is the coefficient \(b_{d,k}\) from Proposition 13 optimal? Here
+    For integers \(d\ge2\) and \(k\ge3\), let \(b_{d,k}\) be the coefficient from Proposition 13, given by
     \[
     b_{d,k}=\frac13\left(1-\frac{(d-2)_{k-1}}{\binom{k+2}{3}(d+1)_{k-1}}\right),\qquad
     (a)_j=\prod_{\ell=0}^{j-1}(a+\ell),\quad (a)_0=1.
@@ -20,7 +20,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
     B_{d,k}=\inf_{\substack{t\ge 2k-1,\ E\in\mathcal E_t(d)\\ \rho,\sigma\in\mathcal P(\mathbb C^d),\ \rho\ne\sigma}}
     \frac{H^2(p_\rho,p_\sigma)}{\epsilon(\rho,\sigma)}.
     \]
-    where \(\mathcal E_t(d)\) is the class of finite positively weighted exact complex projective \(t\)-designs and \(\mathcal P(\mathbb C^d)\) is the set of pure-state density matrices. Proposition 13 proves \(B_{d,k}\ge b_{d,k}\). Determine when \(B_{d,k}=b_{d,k}\) and when \(B_{d,k}>b_{d,k}\). In the equality case, sharpness means that for every \(\delta>0\) an eligible design and distinct pure-state pair give a ratio below \(b_{d,k}+\delta\). In the strict case, a single positive improvement for the fixed pair of parameters must hold for every eligible design and state pair.
+    Here \(\mathcal E_t(d)\) is the class of finite positively weighted exact complex projective \(t\)-designs and \(\mathcal P(\mathbb C^d)\) is the set of pure-state density matrices. Proposition 13 proves \(B_{d,k}\ge b_{d,k}\). Is \(B_{d,k}=b_{d,k}\) for every pair of integers \(d\ge2\) and \(k\ge3\)?
 
 ## Source or original work
 
@@ -46,17 +46,17 @@ Location: Section V.A, printed p. 12, sentence after Eq. (65); Section VI, print
 
 Registration kind: `open-question`
 
-The authors give the universal lower bound. Trureturing contributors verify a fourth-order qubit refinement on a proper part of the source domain.
+Yang, Xiao and Zhu proved the uniform lower bound and posed the sharpness question. Trureturing contributors established a fourth-order qubit refinement that improves the coefficient by one one-hundred-sixtieth in dimension two at every higher odd order. This suffices to refute universal optimality.
 
-Previous manuscript commit: `842cba02ea0f8595b671c4d8a1a0e672ff3f5e7e`
+Previous manuscript commit: `6bc5e21f5f805c92c34f86bc033943ee77aa3da3`
 
 ## 中文题名
 
-高于三阶的奇数阶射影设计 Hellinger 下界何时最优？
+高于三阶的奇数阶射影设计 Hellinger 下界是否总是最优？
 
 ## 中文题面
 
-对哪些整数对 \(d\ge2\)、\(k\ge3\)，命题 13 的系数 \(b_{d,k}\) 最优？其中
+对整数 \(d\ge2\) 和 \(k\ge3\)，记命题 13 的系数为 \(b_{d,k}\)，其表达式为
 \[
 b_{d,k}=\frac13\left(1-\frac{(d-2)_{k-1}}{\binom{k+2}{3}(d+1)_{k-1}}\right),\qquad
 (a)_j=\prod_{\ell=0}^{j-1}(a+\ell),\quad (a)_0=1.
@@ -66,7 +66,7 @@ b_{d,k}=\frac13\left(1-\frac{(d-2)_{k-1}}{\binom{k+2}{3}(d+1)_{k-1}}\right),\qqu
 B_{d,k}=\inf_{\substack{t\ge 2k-1,\ E\in\mathcal E_t(d)\\ \rho,\sigma\in\mathcal P(\mathbb C^d),\ \rho\ne\sigma}}
 \frac{H^2(p_\rho,p_\sigma)}{\epsilon(\rho,\sigma)}.
 \]
-其中 \(\mathcal E_t(d)\) 是有限正权精确复射影 \(t\)-设计的集合，\(\mathcal P(\mathbb C^d)\) 是纯态密度矩阵的集合。命题 13 已证明 \(B_{d,k}\ge b_{d,k}\)。判定何时 \(B_{d,k}=b_{d,k}\)，何时 \(B_{d,k}>b_{d,k}\)。相等情形的尖锐性要求对每个 \(\delta>0\)，存在合格设计和一对不同纯态，使比值小于 \(b_{d,k}+\delta\)。严格不等情形要求存在一个对固定参数为正的改进量，对每个合格设计与态对同时成立。
+其中 \(\mathcal E_t(d)\) 是有限正权精确复射影 \(t\)-设计的集合，\(\mathcal P(\mathbb C^d)\) 是纯态密度矩阵的集合。命题 13 已证明 \(B_{d,k}\ge b_{d,k}\)。是否对每一对整数 \(d\ge2\)、\(k\ge3\)，都有 \(B_{d,k}=b_{d,k}\)？
 
 ## 中文假设
 
@@ -86,8 +86,8 @@ Zhiyao Yang、Bowen Xiao 和 Huangjun Zhu，《Sharp Uniform Fisher Information 
 
 ## Mathematical value
 
-Fourth-order exactness yields a uniform qubit coefficient larger than one third by one one-hundred-sixtieth. The polynomial bound is stronger than this linear bound at strictly intermediate infidelities. The result covers the higher-order qubit range of proposition thirteen.
+The question asks whether Proposition 13 gives the best uniform guarantee for distinguishing distinct pure states in every dimension and at every higher odd design order.
 
 ## 中文价值说明
 
-四阶精确性使量子比特情形的统一系数比三分之一高出一百六十分之一。不保真度严格介于零与一之间时，多项式下界强于该线性下界。结果覆盖命题十三的高阶量子比特情形。
+原问考察命题十三在每个维数和每个高于三阶的奇数设计阶上，是否都给出区分不同纯态的最佳统一保证。
