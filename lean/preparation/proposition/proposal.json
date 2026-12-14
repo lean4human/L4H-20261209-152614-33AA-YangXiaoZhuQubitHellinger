@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers \\(d\\ge2\\) and \\(k\\ge3\\), let \\(b_{d,k}\\) be the coefficient from Proposition 13, given by\n\\[\nb_{d,k}=\\frac13\\left(1-\\frac{(d-2)_{k-1}}{\\binom{k+2}{3}(d+1)_{k-1}}\\right),\\qquad\n(a)_j=\\prod_{\\ell=0}^{j-1}(a+\\ell),\\quad (a)_0=1.\n\\]",
+      "id": "coefficient",
+      "lean_fragment": "noncomputable def yangXiaoZhuRising (a : ℝ) (n : ℕ) : ℝ :=\n  (Finset.range n).prod fun j => a + (j : ℝ)\n\n/-- The Hellinger coefficient in equation (64). -/\nnoncomputable def yangXiaoZhuOddBound (d k : ℕ) : ℝ :=\n  (1 / 3 : ℝ) *\n    (1 - yangXiaoZhuRising ((d : ℝ) - 2) (k - 1) /\n      ((Nat.choose (k + 2) 3 : ℝ) * yangXiaoZhuRising ((d : ℝ) + 1) (k - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consider all finite weighted complex projective \\(t\\)-designs \\(E=\\{(w_i,\\phi_i)\\}_{i\\in I}\\) in \\(\\mathbb C^d\\), where \\(\\phi_i=|\\psi_i\\rangle\\langle\\psi_i|\\) for unit kets \\(\\psi_i\\), \\(w_i>0\\), and \\(\\sum_i w_i=1\\).",
+      "id": "finite-design",
+      "lean_fragment": "def YangXiaoZhuExactDesign (d t : ℕ) {m : ℕ} (w : Fin m → ℝ)\n    (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ i, 0 < w i) ∧\n  (∑ i, w i) = 1 ∧\n  (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n  (∀ n : ℕ, 1 ≤ n → n ≤ t →\n    (∑ i, (w i : ℂ) • yangXiaoZhuTensorPower n (yangXiaoZhuDensity (ψ i))) =\n      ((Nat.choose (d + n - 1) n : ℂ)⁻¹) • yangXiaoZhuSymmetricProjector d n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(1\\le s\\le t\\), exactness means\n\\[\n\\sum_{i\\in I} w_i\\phi_i^{\\otimes s}=\\frac{P_{\\mathrm{sym}}^{(s)}}{\\binom{d+s-1}{s}},\n\\]\nwhere \\(P_{\\mathrm{sym}}^{(s)}\\) is the orthogonal projection onto the symmetric tensors in \\((\\mathbb C^d)^{\\otimes s}\\).",
+      "id": "exact-moments",
+      "lean_fragment": "noncomputable def yangXiaoZhuTensorPower {d : ℕ} (n : ℕ) (P : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  Matrix.of fun u v => ∏ j : Fin n, P (u j) (v j)\n\n/-- The symmetric-subspace projector as the average of tensor-factor permutations. -/\nnoncomputable def yangXiaoZhuSymmetricProjector (d n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ := by\n  classical\n  exact Matrix.of fun u v =>\n    (∑ σ : Equiv.Perm (Fin n), if v ∘ σ = u then (1 : ℂ) else 0) /\n      (n.factorial : ℂ)\n\n/-- Equation (2) and the positive normalized weights of a finite design. -/\ndef YangXiaoZhuExactDesign (d t : ℕ) {m : ℕ} (w : Fin m → ℝ)\n    (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ i, 0 < w i) ∧\n  (∑ i, w i) = 1 ∧\n  (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n  (∀ n : ℕ, 1 ≤ n → n ≤ t →\n    (∑ i, (w i : ℂ) • yangXiaoZhuTensorPower n (yangXiaoZhuDensity (ψ i))) =\n      ((Nat.choose (d + n - 1) n : ℂ)⁻¹) • yangXiaoZhuSymmetricProjector d n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The associated finite rank-one measurement has effects \\(d w_i\\phi_i\\) and Born probabilities \\(p_{\\rho,i}=\\operatorname{tr}(d w_i\\phi_i\\rho)\\).",
+      "id": "measurement-and-born-law",
+      "lean_fragment": "noncomputable def yangXiaoZhuEffect {d : ℕ} (w : ℝ) (ψ : Fin d → ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (((d : ℝ) * w : ℝ) : ℂ) • yangXiaoZhuDensity ψ\n\nnoncomputable def yangXiaoZhuBorn {d : ℕ} (x : Fin d → ℂ) (w : ℝ) (ψ : Fin d → ℂ) : ℝ :=\n  (Matrix.trace (yangXiaoZhuDensity x * yangXiaoZhuEffect w ψ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For pure states \\(\\rho,\\sigma\\), use the unhalved squared Hellinger distance and the pure-state infidelity\n\\[\nH^2(p_\\rho,p_\\sigma)=\\sum_{i\\in I}(\\sqrt{p_{\\rho,i}}-\\sqrt{p_{\\sigma,i}})^2,\\qquad\n\\epsilon(\\rho,\\sigma)=1-\\operatorname{tr}(\\rho\\sigma).\n\\]",
+      "id": "distance-and-infidelity",
+      "lean_fragment": "noncomputable def yangXiaoZhuInfidelity {d : ℕ} (x y : Fin d → ℂ) : ℝ :=\n  1 - (Matrix.trace (yangXiaoZhuDensity x * yangXiaoZhuDensity y)).re\n\n/-- The unhalved squared Hellinger distance in equation (50). -/\nnoncomputable def yangXiaoZhuHellingerSq {m : ℕ} (p q : Fin m → ℝ) : ℝ :=\n  ∑ i, (Real.sqrt (p i) - Real.sqrt (q i)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_{d,k}=\\inf_{\\substack{t\\ge 2k-1,\\ E\\in\\mathcal E_t(d)\\\\ \\rho,\\sigma\\in\\mathcal P(\\mathbb C^d),\\ \\rho\\ne\\sigma}}\n\\frac{H^2(p_\\rho,p_\\sigma)}{\\epsilon(\\rho,\\sigma)}.\n\\]\nHere \\(\\mathcal E_t(d)\\) is the class of finite positively weighted exact complex projective \\(t\\)-designs and \\(\\mathcal P(\\mathbb C^d)\\) is the set of pure-state density matrices.",
+      "id": "eligible-ratios",
+      "lean_fragment": "def yangXiaoZhuRatios (d k : ℕ) : Set ℝ :=\n  {r | ∃ (t m : ℕ) (w : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ)\n      (x y : Fin d → ℂ),\n    2 * k - 1 ≤ t ∧\n    YangXiaoZhuExactDesign d t w ψ ∧\n    star x ⬝ᵥ x = 1 ∧\n    star y ⬝ᵥ y = 1 ∧\n    0 < yangXiaoZhuInfidelity x y ∧\n    r = yangXiaoZhuHellingerSq\n      (fun i => yangXiaoZhuBorn x (w i) (ψ i))\n      (fun i => yangXiaoZhuBorn y (w i) (ψ i)) / yangXiaoZhuInfidelity x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Proposition 13 proves \\(B_{d,k}\\ge b_{d,k}\\). Is \\(B_{d,k}=b_{d,k}\\) for every pair of integers \\(d\\ge2\\) and \\(k\\ge3\\)?",
+      "id": "universal-sharpness",
+      "lean_fragment": "def yangXiaoZhuSharpAt (d k : ℕ) : Prop :=\n  IsGLB (yangXiaoZhuRatios d k) (yangXiaoZhuOddBound d k)\n\n/-- The affirmative universal reading of the question after equation (65). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 3 ≤ k → yangXiaoZhuSharpAt d k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b471d70c686ff7241eb0995c3a280c69d8914934",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement ranges over finite positively weighted exact projective designs and distinct pure states. It asks whether the published coefficient is the greatest lower bound of the separation ratios at each eligible dimension and order.",
+      "credit": "Zhiyao Yang, Bowen Xiao and Huangjun Zhu proved the baseline bound and posed the sharpness question. Trureturing contributors proved that the qubit coefficient can be raised throughout the higher odd order range by one one-hundred-sixtieth.",
+      "motivation": "The question asks whether the published higher odd order guarantee is the best uniform bound for distinguishing distinct pure quantum states at every allowed dimension and order.",
+      "statement": "For integers \\(d\\ge2\\) and \\(k\\ge3\\), let \\(b_{d,k}\\) be the coefficient from Proposition 13, given by\n\\[\nb_{d,k}=\\frac13\\left(1-\\frac{(d-2)_{k-1}}{\\binom{k+2}{3}(d+1)_{k-1}}\\right),\\qquad\n(a)_j=\\prod_{\\ell=0}^{j-1}(a+\\ell),\\quad (a)_0=1.\n\\]\nLet\n\\[\nB_{d,k}=\\inf_{\\substack{t\\ge 2k-1,\\ E\\in\\mathcal E_t(d)\\\\ \\rho,\\sigma\\in\\mathcal P(\\mathbb C^d),\\ \\rho\\ne\\sigma}}\n\\frac{H^2(p_\\rho,p_\\sigma)}{\\epsilon(\\rho,\\sigma)}.\n\\]\nHere \\(\\mathcal E_t(d)\\) is the class of finite positively weighted exact complex projective \\(t\\)-designs and \\(\\mathcal P(\\mathbb C^d)\\) is the set of pure-state density matrices. Proposition 13 proves \\(B_{d,k}\\ge b_{d,k}\\). Is \\(B_{d,k}=b_{d,k}\\) for every pair of integers \\(d\\ge2\\) and \\(k\\ge3\\)?",
+      "title": "Are the higher odd-order Hellinger bounds for projective designs sharp?"
+    },
+    "zh": {
+      "contribution": "形式化陈述取遍有限正权精确复射影设计及不同纯态，询问在所有允许的维数和设计阶上，论文给出的系数是否是相应分离比值的最大下界。",
+      "credit": "Zhiyao Yang、Bowen Xiao 和 Huangjun Zhu 证明了原下界并提出最优性问题。Trureturing 贡献者证明，在二维的全部高阶奇数设计范围内，系数可统一提高一百六十分之一。",
+      "motivation": "原问考察在每个允许的维数和高于三阶的奇数设计阶上，论文给出的统一下界是否是衡量不同纯量子态分离程度的最佳保证。",
+      "statement": "对整数 \\(d\\ge2\\) 和 \\(k\\ge3\\)，记命题 13 的系数为 \\(b_{d,k}\\)，其表达式为\n\\[\nb_{d,k}=\\frac13\\left(1-\\frac{(d-2)_{k-1}}{\\binom{k+2}{3}(d+1)_{k-1}}\\right),\\qquad\n(a)_j=\\prod_{\\ell=0}^{j-1}(a+\\ell),\\quad (a)_0=1.\n\\]\n记\n\\[\nB_{d,k}=\\inf_{\\substack{t\\ge 2k-1,\\ E\\in\\mathcal E_t(d)\\\\ \\rho,\\sigma\\in\\mathcal P(\\mathbb C^d),\\ \\rho\\ne\\sigma}}\n\\frac{H^2(p_\\rho,p_\\sigma)}{\\epsilon(\\rho,\\sigma)}.\n\\]\n其中 \\(\\mathcal E_t(d)\\) 是有限正权精确复射影 \\(t\\)-设计的集合，\\(\\mathcal P(\\mathbb C^d)\\) 是纯态密度矩阵的集合。命题 13 已证明 \\(B_{d,k}\\ge b_{d,k}\\)。是否对每一对整数 \\(d\\ge2\\)、\\(k\\ge3\\)，都有 \\(B_{d,k}=b_{d,k}\\)？",
+      "title": "高于三阶的奇数阶射影设计 Hellinger 下界是否总是最优？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152614-33AA-YangXiaoZhuQubitHellinger",
+  "review_scope": {
+    "boundary_cases": "The strength cutoff is inclusive. The ratio excludes coincident densities and allows zero outcome probabilities. Third order has its own sharp theorem.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition requires the coefficient to be the greatest lower bound for every eligible pair of dimension and order index.",
+      "correspondence": "The ratio set ranges over precisely the design measurements and pure-state pairs used in the paper. Its greatest lower bound expresses sharpness of the uniform coefficient.",
+      "definitions": "The target uses the finite design moments, the associated rank-one measurement, unhalved Hellinger distance, pure-state infidelity and the published coefficient.",
+      "hypotheses": "Dimension is at least two, the order index is at least three, strength is at least the corresponding odd order, and the two pure densities are distinct.",
+      "reviewer": "site-review-9uK87xDXzMo3badJthMv8_gzzz-6EPUPmqMT0ba89h8",
+      "scope": "The original yes-or-no question concerns universal sharpness. The nearby complete stabilizer measurement and even-order Fisher questions have their own paper locations.",
+      "source_statement": "After equation sixty-five the authors leave open optimality at higher odd orders. The outlook asks whether the bounds can be improved beyond third order."
+    },
+    "dependencies": "Paper equations two, fifty, fifty-six and sixty-four fix the source definitions. The later qubit result gives the separately credited disproof direction.",
+    "domains": "Natural numbers represent the allowed integers. Initial segments represent finite labels and unit complex kets represent pure state densities.",
+    "nonvacuity": "Appendix C records existence of finite positive exact designs at every finite strength. Orthogonal unit states have positive infidelity. Proposition Thirteen bounds the ratio set below.",
+    "preparer": "site-publication-b471d70c686ff7241eb0995c3a280c69d8914934",
+    "reviewer": "site-review-9uK87xDXzMo3badJthMv8_gzzz-6EPUPmqMT0ba89h8",
+    "source_sha256": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38",
+    "target_digest": "48a502dcc88b8647a6a8baaf6cf49cb2018c48e89ed94f84315e2e3c115f787a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhiyao Yang",
+      "Bowen Xiao",
+      "Huangjun Zhu"
+    ],
+    "locator": "Section V.A, printed p. 12, sentence after Eq. (65); Section VI, printed p. 15",
+    "path": "README.md",
+    "prior_credit": "Yang, Xiao and Zhu proved the uniform lower bound and posed the sharpness question. Trureturing contributors established a fourth-order qubit refinement that improves the coefficient by one one-hundred-sixtieth in dimension two at every higher odd order. This suffices to refute universal optimality.",
+    "revision": "b471d70c686ff7241eb0995c3a280c69d8914934",
+    "sha256": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38"
+  },
+  "source_digest": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38",
+  "sources": {
+    "README.md": {
+      "sha256": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n\n/-- The rank-one density matrix of a unit ket. -/\nnoncomputable def yangXiaoZhuDensity {d : ℕ} (x : Fin d → ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec x (star x)\n\n/-- Tensor power in the basis indexed by words of length n in Fin d. -/\nnoncomputable def yangXiaoZhuTensorPower {d : ℕ} (n : ℕ) (P : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n  Matrix.of fun u v => ∏ j : Fin n, P (u j) (v j)\n\n/-- The symmetric-subspace projector as the average of tensor-factor permutations. -/\nnoncomputable def yangXiaoZhuSymmetricProjector (d n : ℕ) :\n    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ := by\n  classical\n  exact Matrix.of fun u v =>\n    (∑ σ : Equiv.Perm (Fin n), if v ∘ σ = u then (1 : ℂ) else 0) /\n      (n.factorial : ℂ)\n\n/-- Equation (2) and the positive normalized weights of a finite design. -/\ndef YangXiaoZhuExactDesign (d t : ℕ) {m : ℕ} (w : Fin m → ℝ)\n    (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ i, 0 < w i) ∧\n  (∑ i, w i) = 1 ∧\n  (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n  (∀ n : ℕ, 1 ≤ n → n ≤ t →\n    (∑ i, (w i : ℂ) • yangXiaoZhuTensorPower n (yangXiaoZhuDensity (ψ i))) =\n      ((Nat.choose (d + n - 1) n : ℂ)⁻¹) • yangXiaoZhuSymmetricProjector d n)\n\n/-- The single-copy effect for a design outcome. -/\nnoncomputable def yangXiaoZhuEffect {d : ℕ} (w : ℝ) (ψ : Fin d → ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (((d : ℝ) * w : ℝ) : ℂ) • yangXiaoZhuDensity ψ\n\nnoncomputable def yangXiaoZhuBorn {d : ℕ} (x : Fin d → ℂ) (w : ℝ) (ψ : Fin d → ℂ) : ℝ :=\n  (Matrix.trace (yangXiaoZhuDensity x * yangXiaoZhuEffect w ψ)).re\n\nnoncomputable def yangXiaoZhuInfidelity {d : ℕ} (x y : Fin d → ℂ) : ℝ :=\n  1 - (Matrix.trace (yangXiaoZhuDensity x * yangXiaoZhuDensity y)).re\n\n/-- The unhalved squared Hellinger distance in equation (50). -/\nnoncomputable def yangXiaoZhuHellingerSq {m : ℕ} (p q : Fin m → ℝ) : ℝ :=\n  ∑ i, (Real.sqrt (p i) - Real.sqrt (q i)) ^ 2\n\nnoncomputable def yangXiaoZhuRising (a : ℝ) (n : ℕ) : ℝ :=\n  (Finset.range n).prod fun j => a + (j : ℝ)\n\n/-- The Hellinger coefficient in equation (64). -/\nnoncomputable def yangXiaoZhuOddBound (d k : ℕ) : ℝ :=\n  (1 / 3 : ℝ) *\n    (1 - yangXiaoZhuRising ((d : ℝ) - 2) (k - 1) /\n      ((Nat.choose (k + 2) 3 : ℝ) * yangXiaoZhuRising ((d : ℝ) + 1) (k - 1)))\n\n/-- Ratios from equation (56), over every eligible design and distinct pure-state pair. -/\ndef yangXiaoZhuRatios (d k : ℕ) : Set ℝ :=\n  {r | ∃ (t m : ℕ) (w : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ)\n      (x y : Fin d → ℂ),\n    2 * k - 1 ≤ t ∧\n    YangXiaoZhuExactDesign d t w ψ ∧\n    star x ⬝ᵥ x = 1 ∧\n    star y ⬝ᵥ y = 1 ∧\n    0 < yangXiaoZhuInfidelity x y ∧\n    r = yangXiaoZhuHellingerSq\n      (fun i => yangXiaoZhuBorn x (w i) (ψ i))\n      (fun i => yangXiaoZhuBorn y (w i) (ψ i)) / yangXiaoZhuInfidelity x y}\n\ndef yangXiaoZhuSharpAt (d k : ℕ) : Prop :=\n  IsGLB (yangXiaoZhuRatios d k) (yangXiaoZhuOddBound d k)\n\n/-- The affirmative universal reading of the question after equation (65). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 3 ≤ k → yangXiaoZhuSharpAt d k\n\n",
+    "state": "preparing",
+    "target_digest": "48a502dcc88b8647a6a8baaf6cf49cb2018c48e89ed94f84315e2e3c115f787a"
+  },
+  "target_id": "proposition"
+}

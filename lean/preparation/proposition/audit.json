@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty product is one. At dimension two the first numerator factor makes the product vanish.",
+      "clause": "coefficient",
+      "conclusion": "The outside factor is one third, applied to one minus the quotient in equation sixty-four.",
+      "definitions": "The real rising factorial multiplies the factors indexed from zero to one less than the specified length.",
+      "dependencies": "Lean uses the natural binomial coefficient and a finite real product to encode equation sixty-four.",
+      "hypotheses": "Both the binomial and the rising factorial in the denominator are positive in the allowed domain.",
+      "nonvacuity": "Every permitted pair of dimension and order index gives a finite real coefficient.",
+      "quantifiers": "The coefficient is evaluated at each dimension at least two and order index at least three.",
+      "scope_and_credit": "Yang, Xiao and Zhu supplied this baseline coefficient in Proposition Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty ensemble fails weight normalization. Distinct labels may carry the same projector.",
+      "clause": "finite-design",
+      "conclusion": "The first three conjunctions impose positivity, normalization and the unit ket requirements.",
+      "definitions": "A unit ket gives its rank-one density, and finite labeled ensembles can be relabeled by initial segments.",
+      "dependencies": "The finite sum and conjugate dot product use the same complex coordinate representation as the moments.",
+      "hypotheses": "The weights are positive reals of sum one and the conjugate dot product of each ket with itself is one.",
+      "nonvacuity": "Appendix C, subsection one, records that a finite positive design exists at each finite strength.",
+      "quantifiers": "The ratio ranges over all finite ensemble sizes and the design requirements apply at each outcome.",
+      "scope_and_credit": "Section Two of the paper defines the weighted design as a finite labeled ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first moment is included and normalizes the effects. Order zero adds no constraint in the paper.",
+      "clause": "exact-moments",
+      "conclusion": "The weighted tensor sum equals the symmetric projector scaled by the inverse binomial dimension in equation two.",
+      "definitions": "Tensor entries multiply across factors. Averaging their permutation actions projects orthogonally onto the symmetric tensors.",
+      "dependencies": "The order factorial counts the tensor permutations. The binomial denominator matches the paper’s symmetric subspace dimension.",
+      "hypotheses": "Each moment uses the same weighted unit-ket ensemble and the dimension of the symmetric tensor space.",
+      "nonvacuity": "Finite positive weighted exact designs witness these hypotheses at each allowed strength.",
+      "quantifiers": "For every eligible design the tensor identity is required at each natural order from one through its strength.",
+      "scope_and_credit": "Equation two is the paper’s definition. The team bound later uses the available fourth moment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual Born probability can vanish. First-moment exactness still normalizes the full probability vector.",
+      "clause": "measurement-and-born-law",
+      "conclusion": "Trace cyclicity identifies the state-first Lean trace and the effect-first manuscript trace, which is real.",
+      "definitions": "The effect scales the outcome projector by the dimension times the weight. Born evaluation uses the real part of the trace.",
+      "dependencies": "Section Two gives the trace Born rule and defines this design measurement immediately after equation two.",
+      "hypotheses": "Both input states have unit kets. Every eligible design satisfies its first moment and has positive normalized weights.",
+      "nonvacuity": "Each admissible design gives a POVM with effects summing to identity. The unit state densities have trace one.",
+      "quantifiers": "The effect and Born probability are defined at every outcome for each input state and design.",
+      "scope_and_credit": "The authors and the later qubit theorem use the same associated single-copy measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident densities have zero infidelity. They are excluded from the quotient but permitted in these definitions.",
+      "clause": "distance-and-infidelity",
+      "conclusion": "Lean uses the unhalved convention of equation fifty and the pure-state infidelity stated on page eleven.",
+      "definitions": "Squared Hellinger distance sums squared square-root differences. Infidelity is one minus the real trace overlap.",
+      "dependencies": "Equation fifty and the paragraph before equation fifty-three give the distance and infidelity conventions.",
+      "hypotheses": "The Born probabilities come from the same design and the two unit state kets. Zero masses are allowed.",
+      "nonvacuity": "Orthogonal pure states exist in every allowed dimension and have infidelity one.",
+      "quantifiers": "The distance sums over all outcomes of the common measurement. Infidelity refers to the two pure states.",
+      "scope_and_credit": "The distance and infidelity follow Yang, Xiao and Zhu. The later contribution strengthens a bound for them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strength cutoff is inclusive. Densities that coincide up to the choice of ket phase have zero infidelity.",
+      "clause": "eligible-ratios",
+      "conclusion": "Equation fifty-six gives the infimum over distinct pure states. The outer infimum is over all eligible design measurements.",
+      "definitions": "Each member is the quotient of unhalved squared Hellinger distance by positive pure-state infidelity.",
+      "dependencies": "The design, Born and distance definitions supply the quotient. Positive infidelity is equivalent to distinct pure densities.",
+      "hypotheses": "The strength meets the odd-order cutoff, the design is exact, the two kets are unit and their infidelity is positive.",
+      "nonvacuity": "Appendix C provides finite positive designs and an orthogonal unit pair gives an admissible ratio.",
+      "quantifiers": "For fixed dimension and index the set ranges over the strength, finite size, weighted outcomes and two input states.",
+      "scope_and_credit": "The uniform ratio set combines the authors’ measurement coefficient with the design scope of Proposition Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case has index three and minimum strength five. The third-order question is settled in Proposition Twelve.",
+      "clause": "universal-sharpness",
+      "conclusion": "The affirmative target asks for equality with the infimum across the full higher odd-order domain.",
+      "definitions": "The greatest lower bound predicate requires a lower bound that is at least every other lower bound.",
+      "dependencies": "Section Five after equation sixty-five and Section Six give the question. Attainment need not be asserted.",
+      "hypotheses": "The greatest lower bound uses the complete set of eligible ratios for each pair of parameters.",
+      "nonvacuity": "Finite designs and distinct states give nonempty ratio sets. Proposition Thirteen supplies their lower bound.",
+      "quantifiers": "The outer statement requires every natural dimension at least two and every natural index at least three.",
+      "scope_and_credit": "The paper establishes the baseline. The separately credited Trureturing theorem gives a larger bound in dimension two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53acdf955015cd9230d446b73751970dd3c8378991648ff2380788652b88fa5a",
+  "repository": "lean4human/L4H-20261209-152614-33AA-YangXiaoZhuQubitHellinger",
+  "reviewer_operation": "site-review-9uK87xDXzMo3badJthMv8_gzzz-6EPUPmqMT0ba89h8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The affirmative frozen proposition accounts for the entire original higher odd order sharpness question. It uses the paper’s dimension and strength restrictions, finite positive exact moments, associated Born law, pure-state distinctness, unhalved distance and explicit coefficient. The equality with the real infimum is expressed by the greatest lower bound condition on the whole admissible ratio set. Section Six repeats the question as whether the published bounds can be improved. The later qubit refinement has separate attribution and answers the universal question in the negative.",
+  "source_digest": "19c5750a7afe29b2722601e5c1438d3d325105a7ab4e43441eaf3972de291f38",
+  "target_id": "proposition"
+}
